@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050508" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="BLOOM 是刘富豪的个人数字花园：食品科学本科生，探索粮食近红外光谱、机器学习与 AI 的交汇，记录 2026 年的六幕成长故事与持续中的思考。" />
+  <meta property="og:title" content="BLOOM — 刘富豪 · 凋零重生" />
+  <meta property="og:description" content="食品科学本科生，从一粒小麦的光谱出发，探索数据、机器学习与 AI；这里记录已完成的作品、正在探索的方向与仍在生长的想法。" />
+  <meta property="og:type" content="website" />
+  <title>BLOOM — 刘富豪 · 凋零重生</title>
+  <link rel="icon" type="image/svg+xml" href="/bloom-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="name.css?v=18" />
+  <style>
+    .skip-link{position:fixed;left:16px;top:-80px;z-index:100;padding:12px 16px;border-radius:6px;background:#e8edf8;color:#0b1120;font:600 13px var(--sans,system-ui)}
+    .skip-link:focus{top:12px}
+    :root{color-scheme:dark;--bg:#050508;--ink:#f8faff;--muted:#a7acc3;--line:rgba(218,222,255,.12);--violet:#8c8cff;--cyan:#4ddcff;--mono:"DM Mono",monospace;--sans:"Manrope",Inter,ui-sans-serif,system-ui,sans-serif;--scroll:0}
+    *{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.site-shell{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,rgba(45,49,106,.25),transparent 45%),var(--bg)}
+    .universe-canvas{position:absolute;inset:0 0 auto;width:100%;height:100svh;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s ease}.universe-canvas.ready{opacity:1}.fallback-glow{position:absolute;inset:-12% 0 auto;height:112svh;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(73,74,164,.26),transparent 33%),radial-gradient(ellipse at 46% 55%,rgba(56,183,220,.09),transparent 27%),radial-gradient(ellipse at 70% 22%,rgba(105,75,183,.11),transparent 28%);filter:blur(13px);transform:scale(calc(1 + var(--scroll)*.14))}
+    .grain{position:fixed;inset:0;z-index:10;pointer-events:none;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.21'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+    .nav-wrap{position:absolute;z-index:5;top:0;left:0;width:100%;padding:24px clamp(20px,5.2vw,84px)}.nav{max-width:1440px;margin:auto;min-height:54px;padding:8px 10px 8px 19px;display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(231,232,255,.11);border-radius:999px;background:rgba(11,12,22,.42);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 12px 40px rgba(0,0,0,.14)}.brand{display:flex;align-items:center;gap:10px;font:500 12px var(--mono);letter-spacing:.17em}.brand-mark{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px rgba(77,220,255,.9)}.nav-links{display:flex;align-items:center;gap:clamp(18px,3vw,42px)}.nav-links a{position:relative;color:#d6d8e9;font-size:11px;letter-spacing:.1em;transition:color .25s ease}.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:right .3s ease}.nav-links a:hover{color:white}.nav-links a:hover::after{right:0}.menu-toggle{display:none;border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+    .hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:130px 24px 86px;overflow:hidden}.hero-content{position:relative;z-index:2;width:min(100%,1080px);text-align:center;transform:translateY(calc(var(--scroll)*-44px));opacity:calc(1 - var(--scroll)*.75);transition:opacity .08s linear}.eyebrow,.section-kicker{display:inline-flex;align-items:center;gap:11px;color:#bec3dc;font:10px var(--mono);letter-spacing:.22em;text-transform:uppercase}.eyebrow::before,.section-kicker::before{content:"";width:22px;height:1px;background:linear-gradient(90deg,var(--cyan),var(--violet))}.hero h1{margin:27px 0 0;font-size:clamp(3.25rem,8.2vw,8.1rem);line-height:.92;letter-spacing:-.085em;font-weight:600;text-wrap:balance;text-shadow:0 3px 48px rgba(4,5,14,.48)}.hero h1 span{display:block;overflow:hidden}.hero h1 .line{display:block;transform:translateY(115%);opacity:0;animation:rise 1s cubic-bezier(.2,.75,.2,1) forwards}.hero h1 span:nth-child(2) .line{animation-delay:.16s}.gradient-word{background:linear-gradient(100deg,#f8faff 8%,#c4c2ff 50%,#86e7ff 100%);background-clip:text;-webkit-background-clip:text;color:transparent}.hero-sub{max-width:530px;margin:28px auto 0;color:var(--muted);font-size:clamp(14px,1.55vw,17px);line-height:1.75;letter-spacing:.01em;opacity:0;transform:translateY(12px);animation:soft-in .8s .55s ease forwards}.hero-actions{display:flex;justify-content:center;gap:12px;margin-top:32px;opacity:0;transform:translateY(12px);animation:soft-in .8s .7s ease forwards}.button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:48px;padding:0 20px;border:1px solid rgba(224,227,255,.2);border-radius:999px;color:var(--ink);background:rgba(17,19,34,.48);font-size:11px;letter-spacing:.07em;transition:transform .25s ease,border-color .25s ease,background .25s ease,box-shadow .25s ease;backdrop-filter:blur(10px)}.button:hover{transform:translateY(-2px);border-color:rgba(133,212,255,.55);background:rgba(34,38,64,.68);box-shadow:0 8px 32px rgba(77,143,255,.13)}.button.primary{color:#090a12;background:linear-gradient(110deg,#d7d2ff,#9beaff);border-color:transparent;font-weight:700}.button.primary:hover{box-shadow:0 8px 36px rgba(108,153,255,.28)}.button svg{width:14px;height:14px}.hero-foot{position:absolute;z-index:2;bottom:32px;left:clamp(22px,5.2vw,84px);right:clamp(22px,5.2vw,84px);display:flex;align-items:flex-end;justify-content:space-between;color:#777d99;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}.scroll-cue{display:flex;align-items:center;gap:12px}.scroll-line{height:38px;width:1px;background:linear-gradient(180deg,rgba(130,133,255,.9),rgba(130,133,255,0));animation:scroll-pulse 1.8s ease-in-out infinite}.coordinates{text-align:right;line-height:1.9}
+    .section{position:relative;max-width:1440px;margin:0 auto;padding:clamp(100px,14vw,190px) clamp(24px,9vw,140px)}.about-grid{display:grid;grid-template-columns:minmax(140px,.55fr) 1.45fr;gap:clamp(45px,10vw,150px);align-items:start}.about-title{margin:0;font-size:clamp(2.2rem,5vw,5rem);line-height:1.04;font-weight:500;letter-spacing:-.07em}.about-title em{font-style:normal;color:#a3a4ee}.about-copy{max-width:590px;margin:14px 0 0;color:#a9aec5;font-size:clamp(15px,1.55vw,18px);line-height:1.9}.about-copy strong{color:#e8eaff;font-weight:500}.about-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}.pill{padding:9px 12px;border:1px solid var(--line);border-radius:999px;color:#b7bdd4;font:9px var(--mono);letter-spacing:.08em}
+    .projects{padding-top:60px}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:50px}.section-head h2{margin:16px 0 0;font-size:clamp(2.5rem,6vw,5.8rem);line-height:.96;letter-spacing:-.075em;font-weight:500}.section-note{max-width:250px;margin:0 0 4px;color:#8187a3;font:10px/1.8 var(--mono);letter-spacing:.04em;text-align:right}.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.project-card{position:relative;min-height:380px;padding:28px;overflow:hidden;border:1px solid rgba(220,223,255,.11);border-radius:18px;background:linear-gradient(150deg,rgba(24,27,50,.74),rgba(10,11,19,.65));transition:transform .35s ease,border-color .35s ease}.project-card:hover{transform:translateY(-5px);border-color:rgba(134,166,255,.38)}.project-card.wide{grid-column:1/-1;min-height:310px}.card-art{position:absolute;inset:0;opacity:.77;pointer-events:none;transition:transform .8s cubic-bezier(.2,.7,.1,1),opacity .4s}.project-card:hover .card-art{transform:scale(1.05);opacity:1}.card-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,7,12,.05) 10%,rgba(6,7,12,.2) 46%,rgba(6,7,12,.96) 100%)}.art-spectrum{background:radial-gradient(ellipse at 68% 35%,rgba(80,222,255,.17),transparent 18%),radial-gradient(ellipse at 66% 38%,rgba(136,116,255,.17),transparent 35%),repeating-linear-gradient(102deg,transparent 0 16px,rgba(137,135,255,.065) 17px 18px,transparent 19px 42px)}.art-learning{background:radial-gradient(circle at 52% 43%,rgba(196,136,255,.25),transparent 15%),radial-gradient(circle at 48% 50%,rgba(72,85,178,.2),transparent 40%),linear-gradient(140deg,transparent 35%,rgba(101,114,211,.1))}.art-ideas{background:radial-gradient(ellipse at 70% 45%,rgba(104,220,255,.17),transparent 22%),radial-gradient(ellipse at 80% 50%,rgba(113,102,245,.23),transparent 42%),linear-gradient(135deg,rgba(21,24,54,.1),rgba(9,11,18,.4))}.orbit{position:absolute;top:15%;right:10%;width:190px;height:190px;border:1px solid rgba(145,159,255,.22);border-radius:50%;transform:rotate(-28deg) scaleY(.32)}.orbit::before,.orbit::after{content:"";position:absolute;inset:20px;border:1px solid rgba(77,220,255,.16);border-radius:50%}.orbit::after{inset:47px;border-color:rgba(203,190,255,.18)}.orb-dot{position:absolute;top:42%;right:23%;width:7px;height:7px;border-radius:50%;background:#9beaff;box-shadow:0 0 22px #75dfff}.card-index{position:relative;z-index:1;color:#abb2ce;font:9px var(--mono);letter-spacing:.16em}.card-content{position:absolute;z-index:1;left:28px;right:28px;bottom:26px}.card-status{display:inline-flex;align-items:center;gap:7px;color:#c1c5dd;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}.card-status::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}.card-content h3{margin:13px 0 8px;font-size:clamp(22px,3vw,34px);font-weight:500;letter-spacing:-.05em}.card-content p{max-width:540px;margin:0;color:#a0a6c0;font-size:12px;line-height:1.8}.card-arrow{position:absolute;right:0;bottom:0;width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(224,227,255,.18);border-radius:50%;color:#d9eaff;transition:transform .3s ease,background .3s ease}.project-card:hover .card-arrow{transform:rotate(45deg);background:rgba(115,135,255,.15)}
+    .contact{padding-top:120px;padding-bottom:100px}.contact-box{position:relative;overflow:hidden;padding:clamp(36px,8vw,90px);border:1px solid rgba(219,222,255,.13);border-radius:22px;background:radial-gradient(ellipse at 80% 0%,rgba(91,87,186,.19),transparent 48%),linear-gradient(145deg,rgba(18,20,40,.8),rgba(8,9,15,.9))}.contact-box::before{content:"";position:absolute;right:-120px;top:-220px;width:480px;height:480px;border:1px solid rgba(155,169,255,.12);border-radius:50%;box-shadow:0 0 0 46px rgba(155,169,255,.025),0 0 0 92px rgba(155,169,255,.02)}.contact-box h2{position:relative;max-width:720px;margin:20px 0;font-size:clamp(2.7rem,7vw,6.7rem);line-height:.96;letter-spacing:-.08em;font-weight:500}.contact-box p{position:relative;max-width:450px;margin:0;color:#9fa5be;font-size:14px;line-height:1.8}.contact-box .button{position:relative;margin-top:30px}.footer{display:flex;justify-content:space-between;gap:20px;padding:24px clamp(24px,9vw,140px) 34px;border-top:1px solid rgba(220,223,255,.08);color:#777d97;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}.footer a{color:#aeb4ce;transition:color .2s}.footer a:hover{color:var(--cyan)}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:translateY(0)}
+    @keyframes rise{to{transform:translateY(0);opacity:1}}@keyframes soft-in{to{opacity:1;transform:translateY(0)}}@keyframes scroll-pulse{0%,100%{opacity:.45;transform:scaleY(.7);transform-origin:top}50%{opacity:1;transform:scaleY(1);transform-origin:top}}
+    @media(max-width:700px){.nav-wrap{padding:14px 14px}.nav{padding:7px 12px 7px 15px;min-height:50px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:72px;left:14px;right:14px;padding:16px;flex-direction:column;gap:0;align-items:stretch;border:1px solid var(--line);border-radius:18px;background:rgba(10,11,21,.91);backdrop-filter:blur(18px)}.nav-links.open{display:flex}.nav-links a{padding:14px 8px}.nav-links a::after{display:none}.hero{padding:118px 22px 86px}.hero h1{font-size:clamp(3.1rem,13vw,5.9rem);letter-spacing:-.08em}.hero-sub{max-width:370px;margin-top:23px;font-size:14px}.hero-actions{gap:9px;margin-top:27px}.button{min-height:45px;padding:0 15px;font-size:10px}.hero-foot{bottom:22px}.coordinates{display:none}.about-grid{grid-template-columns:1fr;gap:22px}.about-title{max-width:420px}.about-copy{margin-top:0}.section{padding:100px 24px}.projects{padding-top:35px}.section-head{display:block;margin-bottom:32px}.section-note{margin-top:20px;text-align:left}.project-grid{grid-template-columns:1fr;gap:12px}.project-card,.project-card.wide{grid-column:auto;min-height:350px;padding:22px}.card-content{left:22px;right:22px;bottom:22px}.card-content h3{font-size:27px}.contact{padding-top:55px}.contact-box{border-radius:18px}.footer{padding:22px 24px 28px;flex-direction:column;gap:11px}}
+    @media(max-width:380px){.hero-actions{flex-direction:column;align-items:center}.hero-actions .button{width:min(100%,230px)}.hero h1{font-size:3rem}.brand{font-size:10px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.universe-canvas{display:none}.hero-content{transform:none!important;opacity:1!important}.reveal{opacity:1;transform:none}}
+  </style>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}.bloom-skip,.bloom-status,.bloom-progress,.name-replay{display:none!important}</style></noscript>
+  <link rel="stylesheet" href="bloom.css?v=27" />
+  <script type="module" src="bloom.js?v=28"></script>
+  <link rel="stylesheet" href="/brand.css">
+<link rel="stylesheet" href="/growth-map.css?v=26">
+<script type="module" src="/growth-map.js?v=27"></script>
+<link rel="stylesheet" href="/bloom-2.css?v=27">
+<link rel="stylesheet" href="/immersive.css?v=27">
+<link rel="stylesheet" href="/year-2026.css?v=30">
+<link rel="stylesheet" href="/bloom-refine.css?v=1"></head>
+<body>
+  <a class="skip-link" href="#main">跳至主要内容</a>
+  <div class="site-shell">
+    <div class="fallback-glow" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="nav-wrap"><nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="LFH BLOOM, home"><img src="/bloom-mark.svg" alt="" class="bloom-icon">BLOOM</a>
+      <button class="menu-toggle" type="button" aria-label="打开导航" aria-controls="nav-links" aria-expanded="false">☰</button>
+      <div class="nav-links" id="nav-links"><a href="#growth">UNIVERSE</a><a href="/about/">ABOUT</a><a href="#research">RESEARCH</a><a href="#projects">WORK</a><a href="/thoughts/">THOUGHTS</a><a href="#year-2026" class="year-nav">2026</a><a href="#contact">CONTACT</a></div>
+    </nav></header>
+    <main id="main">
+      <section class="hero" id="home" aria-labelledby="name-title">
+        <canvas class="bloom-canvas" id="bloom-canvas" aria-hidden="true"></canvas>
+        <button class="bloom-skip" id="bloom-skip" type="button" hidden>跳过开场 <span>SKIP ↗</span></button>
+        <span class="bloom-flower-loader" id="bloom-flower-loader" aria-hidden="true" hidden></span>
+        <div class="bloom-status" id="bloom-status" hidden>01 / 星尘觉醒</div>
+        <div class="bloom-progress" id="bloom-progress" hidden aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="eyebrow"><span class="eyebrow-long">BEYOND THE ORDINARY.</span> <span class="live-dot" aria-hidden="true"></span> A DIGITAL GARDEN BY LIU FUHAO</div>
+          <div class="name-stage hero-name-stage" id="name">
+            <h1 class="name-text" id="name-title" lang="zh-CN">刘富豪</h1>
+          </div>
+          <div class="name-caption"><span>刘富豪 / LIU FUHAO</span><span>食品科学本科生 · 跨学科探索 AI</span></div>
+          <p class="hero-sub">Explore ideas beyond boundaries.<br/>从粮食近红外光谱出发，探索数据、机器学习与 AI 的交汇。</p>
+          <ul class="hero-facts" aria-label="近况">
+            <li><span>在学</span>食品科学本科</li>
+            <li><span>探索中</span>近红外光谱与机器学习</li>
+            <li><span>已结业</span>WowLand AI 实战营 · 2026.12</li>
+          </ul>
+          <p class="hero-motto">Not to bloom for applause, nor to fade in defeat.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#growth">EXPLORE MY UNIVERSE <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="button" href="#year-2026">读 2026 六幕故事 <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <p class="hero-alt-link"><a href="/about/">或者，先认识我 →</a></p>
+          <button class="name-replay" type="button" hidden aria-label="观看菊花绽放开场动画"><img src="./assets/chrysanthemum-poster.webp" alt="" width="40" height="40"> 观看菊花绽放 <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="hero-foot"><div class="scroll-cue"><span class="scroll-line"></span><span>Scroll to explore</span></div><div class="coordinates">FOOD SCIENCE × ARTIFICIAL INTELLIGENCE<br/>ROOTED IN SCIENCE. OPEN TO POSSIBILITY.</div></div>
+      </section>
+      <section class="growth-map" id="growth" data-growth-map aria-labelledby="growth-title">
+        <header class="growth-heading"><div><span class="growth-label">01 / THE BLOOM SYSTEM</span><h2 id="growth-title">A Map of <em>My Growth</em></h2></div><p>Every thought is a seed.<br>Every experience shapes the journey.<br><span lang="zh-CN">循着星轨，走近我的研究、思考与实践。</span></p></header>
+        <div class="growth-stage">
+          <div class="solar-view" id="solar-view" data-renderer="orbits">
+            <div class="solar-atlas" role="group" aria-label="BLOOM 星图">
+              <div class="solar-orbits" aria-hidden="true"></div>
+            </div>
+            <a class="solar-brand" href="#home" aria-label="BLOOM，返回首页"><img src="/bloom-mark.svg" width="24" height="24" alt="">BLOOM</a>
+          </div>
+          <div class="solar-controls" hidden>
+            <button type="button" data-pause aria-controls="solar-view">暂停公转</button>
+            <label>公转速度 <select aria-label="公转速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+            <button type="button" data-reset aria-controls="solar-view">重置视图</button>
+          </div>
+          <p class="solar-status" id="solar-status" hidden>点选行星查看详情。</p>
+          <div class="solar-projects" role="group" aria-label="七颗成长行星"></div>
+          <dialog class="solar-detail" id="solar-detail" aria-labelledby="solar-detail-title">
+            <button type="button" data-close aria-label="关闭行星详情" autofocus>返回星图 ×</button>
+            <h3 id="solar-detail-title"></h3>
+            <p></p>
+            <a aria-label="查看所选行星的详情链接"></a>
+          </dialog>
+        </div>
+        <noscript><p class="noscript-nav">成长地图需要 JavaScript 展开。你仍可访问 <a href="/about/">关于我</a>、<a href="#research">研究方向</a>、<a href="#projects">在做的事</a>、<a href="/thoughts/">思考与笔记</a>、<a href="#journey">成长旅程（含 2026 六幕故事）</a> 与 <a href="#contact">联系</a>。Experiences 整理中。</p></noscript>
+        <div class="growth-foot"><span>悬停或键盘聚焦行星时暂停 · 点击或按 Enter 查看详情</span><span>01 SUN · 07 PLANETS · ONE UNIVERSE</span></div>
+      </section>
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="about-grid reveal"><div><div class="section-kicker">02 / THE PERSON BEHIND BLOOM</div></div><div><h2 class="about-title" id="about-title">Grounded in science.<br/><em>Drawn to what’s next.</em></h2><p class="about-copy">I’m Liu Fuhao (刘富豪), a food science undergraduate exploring how <strong>spectral data and machine learning</strong> can make grain quality sensing more robust. My academic background is in food science. I learn AI and programming through research and projects, connecting careful experiments with thoughtful technology.</p><div class="now-grid" aria-label="当前状态"><div class="now-item"><span class="now-label done">已完成</span><p>完成 WowLand AI 实战营四周团队项目并获结业证书（2026.12）；持续搭建并迭代 BLOOM 个人网站。</p></div><div class="now-item"><span class="now-label doing">正在探索</span><p>粮食近红外光谱与水分预测，关注温湿干扰下的模型鲁棒性；学习 AI Agent、RAG 与提示词工作流。</p></div><div class="now-item"><span class="now-label next">接下来</span><p>把实验与独立验证做扎实，整理可公开的笔记与作品，在真实反馈里继续修正方向。</p></div></div><div class="about-meta"><span class="pill">FOOD SCIENCE</span><span class="pill">NIR SPECTROSCOPY</span><span class="pill">MACHINE LEARNING</span><span class="pill">AI × HUMAN CURIOSITY</span></div></div></div>
+      </section>
+      <section class="section projects" id="projects" aria-labelledby="projects-title">
+        <div class="section-head reveal"><div><div class="section-kicker">03 / SELECTED EXPLORATIONS</div><h2 id="projects-title">Ideas in bloom.</h2></div><p class="section-note">从问题出发，边学边做。<br/>以下方向仍在探索中。</p></div>
+        <div class="project-grid">
+          <a class="project-card reveal" href="#research"><div class="card-art art-spectrum"><span class="orbit"></span><span class="orb-dot"></span></div><div class="card-index">01 / RESEARCH</div><div class="card-content"><span class="card-status">研究进行中</span><h3>Reading the grain.</h3><p>小麦近红外光谱、水分预测与温湿干扰下的模型鲁棒性。</p><span class="card-arrow" aria-hidden="true">↗</span></div></a>
+          <a class="project-card reveal" href="#journal"><div class="card-art art-learning"><span class="orbit"></span><span class="orb-dot"></span></div><div class="card-index">02 / AI WORKFLOWS</div><div class="card-content"><span class="card-status">学习与实验</span><h3>Learning with AI.</h3><p>学习 Agent、RAG 与提示词链，用小实验理解工具与工作流。</p><span class="card-arrow" aria-hidden="true">↗</span></div></a>
+          <a class="project-card wide reveal" href="#journey"><div class="card-art art-ideas"><span class="orbit"></span><span class="orb-dot"></span></div><div class="card-index">03 / CREATIVE PRACTICE</div><div class="card-content"><span class="card-status">持续迭代</span><h3>Small tools. New perspectives.</h3><p>个人网站与交互实验，把好奇心变成可以看见、可以使用的东西。</p><span class="card-arrow" aria-hidden="true">↗</span></div></a>
+        </div>
+      </section>
+      <section class="section research-section" id="research" aria-labelledby="research-title">
+        <div class="section-kicker reveal">04 / RESEARCH FIELD NOTES</div>
+        <div class="research-grid reveal"><h2 id="research-title">Grounded in<br/><em>real questions.</em></h2><div><span class="pill">研究进行中</span><h3>粮仓温湿干扰下的光谱鲁棒预测</h3><p>围绕粮食近红外光谱，学习 PLSR、光谱预处理、干扰校正与迁移学习。关注模型在环境变化中的表现，也关注实验设计和验证的边界。</p><p class="content-note">公开论文、数据与项目链接：待补充。此处不代表已发表成果。</p></div></div>
+      </section>
+      <section class="brand-showcase" aria-label="BLOOM 品牌标识"><img src="/bloom-mark.svg" alt=""><span>BLOOM</span><small>BEYOND THE ORDINARY</small></section>
+      <section class="section journal-section" id="journal" aria-labelledby="journal-title">
+        <div class="section-head reveal"><div><div class="section-kicker">05 / THOUGHTS & NOTES</div><h2 id="journal-title">Notes from<br/>the process.</h2><a class="button" href="/thoughts/" style="margin-top:24px">Explore Thoughts ↗</a></div></div>
+        <div id="published-notes" class="published-notes"></div><noscript><p class="noscript-nav">笔记列表需要 JavaScript 加载。你可以直接访问 <a href="/thoughts/">Thoughts 全部笔记</a>，或阅读 <a href="/thoughts/streetlight-conversation/">《路灯下的对话》</a>。</p></noscript><details class="writing-desk"><summary>写作计划 / ON THE DESK</summary><div class="journal-row"><span>01</span><h3>机器学习与光谱建模</h3><p>学习笔记整理中 · 正文待补充</p></div>
+        <div class="journal-row"><span>02</span><h3>AI Agent 与工作流</h3><p>学习笔记整理中 · 正文待补充</p></div>
+        <div class="journal-row"><span>03</span><h3>成长、反馈与新的问题</h3><p>个人记录整理中 · 正文待补充</p></div></details>
+      </section>
+      <section class="section journey-section" id="journey" aria-labelledby="journey-title">
+        <div class="section-kicker reveal">06 / STILL BECOMING</div><h2 id="journey-title" class="journey-title reveal">Still becoming.</h2>
+        <ol class="journey-list reveal"><li><span>起点</span><div><h3>食品科学</h3><p>以本科专业学习为基础，建立理解真实问题的知识框架。</p></div></li><li><span>进行中</span><div><h3>走近科研</h3><p>从小麦光谱和水分预测出发，学习实验、建模与证据。</p></div></li><li><span>持续探索</span><div><h3>连接 AI 与实践</h3><p>学习 AI 与编程，通过项目尝试、反馈和迭代继续向前。</p></div></li></ol>
+        <div class="year-record" id="year-2026" lang="zh-CN" aria-labelledby="year-2026-title">
+          <header class="year-cover">
+            <div class="year-cover-copy">
+              <span class="year-eyebrow" lang="en">BLOOM / A YEAR IN SIX SCENES</span>
+              <h3 id="year-2026-title">2026<br><em>凋零，<br>再生。</em></h3>
+              <p class="year-intro">从一次与 AI 的相遇，到追问自己的专业、作品与未来。这不是一份奖项清单，而是我走过的一年。</p>
+              <div class="year-cover-actions"><a class="year-cta" href="#year-2026-events">阅读六幕故事</a><button class="year-cta year-film" type="button" data-year-open="0" hidden>逐幕观看</button></div>
+              <p class="year-illustration-note">原创动漫插画为成长经历的意象表达，非真实照片或科研现场记录。</p>
+            </div>
+            <div class="year-cover-art" aria-hidden="true"><div class="year-panel panel-3"></div><span class="year-cover-art-label">A DIGITAL GARDEN · 2026</span></div>
+          </header>
+          <nav class="year-index" id="year-2026-events" aria-label="2026 年度六幕目录">
+            <span class="year-eyebrow" lang="en">THE CHAPTERS</span>
+            <h4>一年，六幕。</h4>
+            <p>跟着六幅画回望那些改变方向的小事。选择任意一幕，可以跳转到完整故事。</p>
+            <div class="year-chapter-grid">
+              <a href="#year-seed"><span class="year-panel panel-1" aria-hidden="true"></span><span class="year-chapter-label"><small>04 / 2026</small>初识 AI</span></a>
+              <a href="#year-roots"><span class="year-panel panel-2" aria-hidden="true"></span><span class="year-chapter-label"><small>下半年</small>科研探索</span></a>
+              <a href="#year-bloom"><span class="year-panel panel-3" aria-hidden="true"></span><span class="year-chapter-label"><small>10—11 月</small>创作自我</span></a>
+              <a href="#year-build"><span class="year-panel panel-4" aria-hidden="true"></span><span class="year-chapter-label"><small>12 月</small>工程实践</span></a>
+              <a href="#year-reach"><span class="year-panel panel-5" aria-hidden="true"></span><span class="year-chapter-label"><small>12 月</small>走向真实</span></a>
+              <a href="#year-renew"><span class="year-panel panel-6" aria-hidden="true"></span><span class="year-chapter-label"><small>岁末</small>重新出发</span></a>
+            </div>
+          </nav>
+          <ol class="year-timeline">
+            <li class="year-event" id="year-seed" data-phase="seed">
+              <figure class="year-scene"><div class="year-panel panel-1" role="img" aria-label="动漫插画：春日自习室中，学生被电脑上的科技光芒吸引"></div><figcaption><span lang="en">SEED · APRIL</span><button type="button" class="year-view" data-year-open="0" hidden>观看插画</button></figcaption></figure>
+              <div class="year-event-body">
+                <div class="year-date"><time datetime="2026-04">04 / 2026</time><span lang="en">SEED</span></div>
+                <h4>初识 AI：好奇从这里开始</h4>
+                <p class="year-description">四月，我第一次接触人工智能，被它带来的生产力与创造可能性震撼。过去只有想法的事情，开始有机会变成看得见的程序、页面和作品。</p>
+                <p>这种兴奋也留下了一个问题：当工具能很快找到答案，我们还需要掌握什么？从学习效率到独立思考，这是后来反复回到的主题。</p>
+                <div class="year-insight"><span>成长所得</span><p>技术打开了新的可能，但理解原理、辨别结果，仍是自己的功课。</p></div>
+              </div>
+            </li>
+            <li class="year-event" id="year-roots" data-phase="roots">
+              <figure class="year-scene"><div class="year-panel panel-2" role="img" aria-label="动漫意象：小麦样品、近红外光谱仪和认真观察的学生"></div><figcaption><span lang="en">ROOTS · FOOD SCIENCE</span><button type="button" class="year-view" data-year-open="1" hidden>观看插画</button></figcaption></figure>
+              <div class="year-event-body">
+                <div class="year-date"><time datetime="2026">2026 · 下半年</time><span lang="en">ROOTS</span></div>
+                <h4>从一粒小麦走近科研</h4>
+                <p class="year-description">食品科学不再只是课堂上的名词。我开始接触小麦近红外光谱、水分预测、PLSR 和机器学习，思考粮仓温湿度变化会怎样干扰模型。</p>
+                <p>沿着光谱预处理、温度校正和光传输仿真的方向，学习如何比较模型、设计实验、理解误差；也逐渐意识到真实数据与独立验证的重要性。</p>
+                <div class="year-insight"><span>成长所得</span><p>交叉专业的价值，在于先弄清物理问题，再让 AI 成为工具。研究仍在探索中，未宣称已发表成果。</p></div>
+                <a class="year-text-link" href="#research">了解研究方向</a>
+              </div>
+            </li>
+            <li class="year-event" id="year-bloom" data-phase="bloom">
+              <figure class="year-scene"><div class="year-panel panel-3" role="img" aria-label="动漫插画：夜晚的校园路灯下，学生仰望由星尘组成的菊花"></div><figcaption><span lang="en">BLOOM · DIGITAL GARDEN</span><button type="button" class="year-view" data-year-open="2" hidden>观看插画</button></figcaption></figure>
+              <div class="year-event-body">
+                <div class="year-date"><time datetime="2026-10">10</time>—<time datetime="2026-11">11 / 2026</time><span lang="en">BLOOM</span></div>
+                <h4>在星尘里创作自己的数字花园</h4>
+                <p class="year-description">从记录想法和读书感悟，到不断调整 BLOOM 的菊花、粒子、宇宙星图和个人介绍，让网站成为自己的表达方式。</p>
+                <p>十月，我写下关于夜晚路灯下的一场对话；十一月，持续尝试用页面、动态视觉与交互呈现成长。网站不是完成的雕塑，而是能够继续生长的花园。</p>
+                <div class="year-insight"><span>成长所得</span><p>审美、表达与技术可以服务同一个目标：留下自己真正想表达的东西。</p></div>
+                <a class="year-text-link" href="#growth">探索原有宇宙星图</a>
+              </div>
+            </li>
+            <li class="year-event" id="year-build" data-phase="build">
+              <figure class="year-scene"><div class="year-panel panel-4" role="img" aria-label="动漫插画：深蓝色工程工作台、计算机齿轮模型与科学笔记"></div><figcaption><span lang="en">BUILD · ENGINEERING</span><button type="button" class="year-view" data-year-open="3" hidden>观看插画</button></figcaption></figure>
+              <div class="year-event-body">
+                <div class="year-date"><time datetime="2026-12">12 / 2026</time><span lang="en">BUILD</span></div>
+                <h4>把食品 × AI 的想法变成原型</h4>
+                <p class="year-description">从论文理解工作台 Paper2Lab，到粮食工业数字孪生、光传输仿真、AI 情报收集工具，尝试把专业学习与 AI 工程连接起来。</p>
+                <p>机械设计课设也成为一次验证工作流的机会：利用参数化 CAD 生成和反复检查工程图，理解模型、尺寸、绘图规范与实际校核之间的差别。</p>
+                <div class="year-insight"><span>成长所得</span><p>原型能运行只是起点，真实数据、实际使用和可复现的验证才是下一步。</p></div>
+                <a class="year-text-link" href="https://ki-vines-portfolio.a2motivationsarmy.chatgpt.site" target="_blank" rel="noopener noreferrer">查看公开作品集（外部网站）↗</a>
+              </div>
+            </li>
+            <li class="year-event" id="year-reach" data-phase="reach">
+              <figure class="year-scene"><div class="year-panel panel-5" role="img" aria-label="动漫插画：学生向伙伴介绍电脑上的项目并交流"></div><figcaption><span lang="en">REACH · REAL WORLD</span><button type="button" class="year-view" data-year-open="4" hidden>观看插画</button></figcaption></figure>
+              <div class="year-event-body">
+                <div class="year-date"><time datetime="2026-12">12 / 2026</time><span lang="en">REACH</span></div>
+                <h4>把自己与真实世界连接起来</h4>
+                <p class="year-description">完成 WowLand AI 实战营四周项目实践并获结业证书；同时尝试投递简历、参与面试。开始学习如何用 AI 理解需求、表达方案，以及怎样与团队合作。</p>
+                <p>在食品工程和 AI 应用的交叉路口，逐渐认识到职业方向不能只靠想象。一次真实沟通、一次反馈、一次实际尝试，都能让下一步判断更加清楚。</p>
+                <div class="year-insight"><span>成长所得</span><p>表达清楚、认真倾听、做出有证据的成果，比单纯堆叠技术名词更重要。</p></div>
+                <aside class="year-evidence" id="wowland-certificate" aria-labelledby="wowland-title">
+                  <a class="year-certificate-image" href="/assets/wowland-ai-certificate-2026.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看 WowLand AI 实战营结业证书原图（新窗口）"><img src="/assets/wowland-ai-certificate-2026.jpg" width="620" height="876" loading="lazy" alt="刘富豪的 WowLand AI 实战营结业证书，2026 年 12 月"></a>
+                  <div class="year-certificate-copy"><span class="year-evidence-label">真实项目实践证明 · 2026.12</span><h5 id="wowland-title">WowLand AI 实战营结业证书</h5><p>四周团队项目实践，完成从需求分析、方案设计、产品搭建到交付落地的完整挑战，为公益组织贡献技术思路。</p><a class="year-text-link" href="/assets/wowland-ai-certificate-2026.jpg" target="_blank" rel="noopener noreferrer">查看证书原图</a></div>
+                </aside>
+              </div>
+            </li>
+            <li class="year-event" id="year-renew" data-phase="renew">
+              <figure class="year-scene"><div class="year-panel panel-6" role="img" aria-label="动漫插画：学生握着笔记站在校园晨曦中，远处旭日升起"></div><figcaption><span lang="en">RENEW · A NEW DAWN</span><button type="button" class="year-view" data-year-open="5" hidden>观看插画</button></figcaption></figure>
+              <div class="year-event-body">
+                <div class="year-date"><time datetime="2026">2026 · 岁末</time><span lang="en">RENEW</span></div>
+                <h4>重新理解什么叫成长</h4>
+                <p class="year-description">回看这一年，我开始重新思考成绩、效率、产品和学习之间的关系。走得很快，不等于理解得很深；做了很多东西，也不等于解决了真正的问题。</p>
+                <p>新的一年，想让每一个选择更有依据：学好专业基础、亲手掌握实验和工程技能，认真使用自己的作品，也向真实的人寻求反馈。</p>
+                <div class="year-insight"><span>成长所得</span><p>不必急着证明自己。先把每一个具体问题做深、做实，再慢慢走向更大的世界。</p></div>
+              </div>
+            </li>
+          </ol>
+          <footer class="year-next"><span class="year-eyebrow" lang="en">2027 / NEXT BLOOM</span><h4>下一幕，仍由自己创作。</h4><p>让好奇心扎根，让每一个作品经得起真实世界的检验。</p><div class="year-next-actions"><a class="year-cta" href="#year-2026">重读年度故事</a><a class="year-cta" href="#home">返回 BLOOM</a></div></footer>
+          <dialog class="year-gallery" id="year-gallery" aria-labelledby="year-gallery-title">
+            <div class="year-gallery-top"><span id="year-gallery-count" aria-live="polite">01 / 06</span><button class="year-close" type="button" data-year-close aria-label="关闭分镜">×</button></div>
+            <div class="year-gallery-image year-panel panel-1" role="img" aria-label="年度动漫插画"></div>
+            <div class="year-gallery-copy"><h4 id="year-gallery-title"></h4><p class="year-gallery-description"></p><div class="year-gallery-actions"><button data-year-prev type="button">上一幕</button><button data-year-next type="button">下一幕</button></div></div>
+          </dialog>
+        </div>
+      </section>
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact-box reveal"><div class="section-kicker">Contact / 联系</div><h2 id="contact-title">Let ideas<br/>find a way.</h2><p>欢迎交流食品科学、AI 学习与有趣的想法。<br/><a href="mailto:2416341236@qq.com" aria-label="发送邮件至 QQ 邮箱">邮箱联系（QQ 邮箱）↗</a> · <a href="https://knocket.ai/u/liufuhao-page" target="_blank" rel="noopener noreferrer">个人名片 ↗</a></p><button class="button" id="copy-link" type="button">Copy this page link <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="2.5" width="8" height="10" rx="1.5" stroke="currentColor"/><path d="M3 5.5v7A1.5 1.5 0 0 0 4.5 14h6" stroke="currentColor"/></svg></button></div>
+      </section>
+    </main>
+    <footer class="footer"><span>© <span id="year"></span> LIU FUHAO · MADE WITH CURIOSITY</span><a href="#home">Back to the beginning ↑</a></footer>
+  </div>
+  <script type="module">
+    const menu=document.querySelector('.menu-toggle');
+    const navLinks=document.querySelector('.nav-links');
+    menu.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
+    function closeMenu(){navLinks.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';}
+    navLinks.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
+    document.querySelector('.nav').addEventListener('keydown',e=>{if(e.key==='Escape'&&navLinks.classList.contains('open')){closeMenu();menu.focus();}});
+    document.querySelector('#year').textContent=new Date().getFullYear();
+    const copyButton=document.querySelector('#copy-link');
+    copyButton.addEventListener('click',async()=>{const original=copyButton.innerHTML;try{await navigator.clipboard.writeText(new URL('/', location.href).href);copyButton.textContent='Link copied ✓'}catch{copyButton.textContent='Select the address bar to copy'}setTimeout(()=>copyButton.innerHTML=original,2200)});
+    const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+    let scrollTick=false;const updateScroll=()=>{const span=Math.max(1,innerHeight*.82);document.documentElement.style.setProperty('--scroll',Math.max(0,Math.min(1,scrollY/span)).toFixed(3));scrollTick=false};addEventListener('scroll',()=>{if(!scrollTick){requestAnimationFrame(updateScroll);scrollTick=true}},{passive:true});updateScroll();
+  </script>
+<script type="module" src="/bloom-2.js"></script>
+<script type="module" src="/immersive.js"></script>
+<script type="module" src="/year-2026.js?v=29"></script>
+<script>
+  // Honor annual deep links after the existing immersive hero changes layout.
+  (()=>{const initial=location.hash;if(initial!=='#year-2026'&&initial!=='#year-2026-events')return;
+    function align(){if(location.hash!==initial)return;const el=document.getElementById(initial.slice(1));if(!el)return;
+      const y=el.getBoundingClientRect().top;if(y<65||y>280)el.scrollIntoView({behavior:'instant',block:'start'});}
+    if(document.readyState==='complete')requestAnimationFrame(align);
+    else addEventListener('load',()=>requestAnimationFrame(align),{once:true});
+  })();
+</script></body>
+</html>

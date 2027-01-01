@@ -1,0 +1,28 @@
+/* BLOOM Thoughts 可读性补充：提高小字号下限与弱文本对比度，不改变布局结构 */
+.nav-shell #nav-links { font-size: 12px; color: #b3bfd4; }
+.nav-shell #nav-links a { min-height: 44px; display: inline-flex; align-items: center; }
+.archive-link, .filters button, .search-box input, .back-link, .closing a,
+.article-tags a, .article-navigation span, .toc-back, .mobile-toc nav, .desktop-toc {
+  font-size: 12px;
+}
+.filters button { color: #a5b1c8; min-height: 40px; }
+.archive-link { color: #b9c4d8; }
+.eyebrow { font-size: 12px; letter-spacing: .14em; color: #9fb0c8; }
+.intro { font-size: 14px; color: #b3bfd4; }
+.card-body p { font-size: 14px; color: #b3bfd4; }
+.card-meta, .article-meta, .archive-entry time, .archive-entry > span {
+  font-size: 12px; color: #a3b0c6;
+}
+.article-tags a { padding: 8px 13px; color: #b3bfd4; }
+.article-navigation span { color: #9fb0c8; }
+footer, footer .brand, footer > a:last-child { font-size: 12px; color: #9caabf; }
+.skip { color: #0b1120; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 2px solid #a4e2f6; outline-offset: 3px; border-radius: 4px;
+}
+@media (max-width: 760px) {
+  #nav-links a { padding: 14px; min-height: 44px; }
+  .filters button { min-height: 44px; padding: 10px 14px; }
+  .article-tags a { min-height: 40px; display: inline-flex; align-items: center; }
+  .back-link, .archive-link { min-height: 44px; display: inline-flex; align-items: center; }
+}
